@@ -9,35 +9,38 @@
 <body>
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
   <div class="page">
-    <div class="profile">
-      <img src="profile.jpg" alt="Vishal Rastogi">
-      <div>
-        <h1>Vishal Rastogi</h1>
-        <p class="tagline">Product Manager</p>
-        <p class="location">Bengaluru, India</p>
+    <aside class="sidebar">
+      <div class="profile">
+        <img src="profile.jpg" alt="Vishal Rastogi">
+        <div>
+          <h1>Vishal Rastogi</h1>
+          <p class="tagline">Product Manager</p>
+          <p class="location">Bengaluru, India</p>
+        </div>
       </div>
-    </div>
 
-    <div class="links">
-      <a class="primary" href="mailto:hello@example.com">Email</a>
-      <a class="secondary" href="https://linkedin.com/in/mrvishalrastogi" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
+      <div class="links">
+        <a class="primary" href="mailto:hello@example.com">Email</a>
+        <a class="secondary" href="https://linkedin.com/in/mrvishalrastogi" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
 
-    <div class="facts">
-      <div class="fact">
-        <span class="fact-label">Experience</span>
-        <span class="fact-value">9 years</span>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-label">Experience</span>
+          <span class="fact-value">9 years</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Focus</span>
+          <span class="fact-value">Product &amp; Ecosystem PM</span>
+        </div>
+        <div class="fact">
+          <span class="fact-label">Currently at</span>
+          <span class="fact-value">Bosch India</span>
+        </div>
       </div>
-      <div class="fact">
-        <span class="fact-label">Focus</span>
-        <span class="fact-value">Product &amp; Ecosystem PM</span>
-      </div>
-      <div class="fact">
-        <span class="fact-label">Currently at</span>
-        <span class="fact-value">Bosch India</span>
-      </div>
-    </div>
+    </aside>
 
+    <div class="content">
     <section>
       <h2><span class="num">01</span>About</h2>
       <p class="summary">
@@ -168,6 +171,7 @@
     </section>
 
     <footer>Built by Vishal · last updated 2026</footer>
+    </div>
   </div>
 
   <script>

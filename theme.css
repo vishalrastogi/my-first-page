@@ -45,9 +45,36 @@ body {
 }
 
 .page {
-  max-width: 640px;
+  max-width: 960px;
   width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
   animation: rise 0.5s ease both;
+}
+
+.sidebar {
+  flex: 0 0 260px;
+  position: sticky;
+  top: 90px;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .page {
+    flex-direction: column;
+    max-width: 640px;
+    gap: 0;
+  }
+  .sidebar {
+    position: static;
+    width: 100%;
+    margin-bottom: 20px;
+  }
 }
 
 @keyframes rise {
@@ -122,22 +149,14 @@ h1 {
 
 .facts {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0;
-  margin: 28px 0;
+  flex-direction: column;
+  margin: 28px 0 0 0;
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
 }
 
 .fact {
-  flex: 1 1 0;
-  min-width: 140px;
-  padding: 14px 18px 14px 0;
-  border-right: 1px solid var(--border);
-}
-
-.fact:last-child {
-  border-right: none;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
 }
 
 .fact-label {
@@ -549,17 +568,6 @@ footer {
   }
   h1 {
     font-size: 1.7rem;
-  }
-  .facts {
-    flex-direction: column;
-  }
-  .fact {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-  }
-  .fact:last-child {
-    border-bottom: none;
   }
   .job {
     padding: 16px 18px;
