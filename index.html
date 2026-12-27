@@ -13,6 +13,14 @@
     --muted: #767676;
     --accent: #2563eb;
   }
+  [data-theme="dark"] {
+    --bg: #121212;
+    --card: #1c1c1e;
+    --border: #2e2e30;
+    --text: #f0f0f0;
+    --muted: #9a9a9a;
+    --accent: #5b8cff;
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -23,6 +31,27 @@
     justify-content: center;
     padding: 80px 20px;
     min-height: 100vh;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .theme-toggle:hover {
+    transform: translateY(-2px);
   }
   .page {
     max-width: 560px;
@@ -129,6 +158,7 @@
 </style>
 </head>
 <body>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
   <div class="page">
     <h1>Vishal Rastogi</h1>
     <p class="tagline">Product Manager</p>
@@ -146,6 +176,30 @@
   <script>
     document.querySelectorAll('.items li').forEach(item => {
       item.addEventListener('click', () => item.classList.toggle('done'));
+    });
+
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = '☀️';
+      } else {
+        root.removeAttribute('data-theme');
+        toggleBtn.textContent = '🌙';
+      }
+    }
+
+    const stored = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
     });
   </script>
 </body>
