@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parts Marketplace (WOM) — Vishal Rastogi</title>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+  <div class="page">
+    <a class="subpage-nav" href="../index.html">
+      <img src="../profile.jpg" alt="Vishal Rastogi">
+      <span class="back-label">← Vishal Rastogi</span>
+    </a>
+
+    <div class="project-hero">
+      <h1>Parts Marketplace (WOM)</h1>
+      <div class="project-meta">
+        <span class="pill">Bosch India</span>
+        <span class="pill">Marketplace</span>
+        <span class="pill">API Integration</span>
+      </div>
+      <p class="project-hero-blurb">
+        Integration architecture connecting a B2B parts marketplace to its supply ecosystem,
+        growing GMV to Rs. 135 million within a year of relaunch.
+      </p>
+    </div>
+
+    <div class="cover-placeholder">Add project cover image / screenshot here</div>
+
+    <div class="prose">
+      <section>
+        <h3>Problem</h3>
+        <p>Placeholder — describe the gap: fragmented distributor response/routing, no unified
+        way for workshops to discover and order parts. (Edit this section.)</p>
+      </section>
+      <section>
+        <h3>Approach</h3>
+        <p>Placeholder — explain the integration architecture: response/routing rules across
+        distributor types, license-plate based vehicle lookup, and the data exchange between
+        garage management and the marketplace. (Edit this section.)</p>
+      </section>
+      <section>
+        <h3>Outcome</h3>
+        <p>Placeholder — quantify impact: GMV growth to Rs. 135 million within a year, adoption
+        across 370 workshops, and what's next. (Edit this section.)</p>
+      </section>
+    </div>
+
+    <footer>Built by Vishal · last updated 2026</footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggleBtn = document.getElementById('themeToggle');
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+        toggleBtn.textContent = '☀️';
+      } else {
+        root.removeAttribute('data-theme');
+        toggleBtn.textContent = '🌙';
+      }
+    }
+
+    const stored = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(stored || (prefersDark ? 'dark' : 'light'));
+
+    toggleBtn.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>
