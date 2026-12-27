@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vishal Rastogi</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --card: #ffffff;
+    --border: #eaeaea;
+    --text: #1a1a1a;
+    --muted: #767676;
+    --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 80px 20px;
+    min-height: 100vh;
+  }
+  .page {
+    max-width: 560px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    color: var(--accent);
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0 0 48px 0;
+  }
+  h2 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .items {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 48px 0;
+    display: grid;
+    gap: 10px;
+  }
+  .items li {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .items li:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.06);
+    border-color: #dbe3f5;
+  }
+  .items li .icon {
+    font-size: 1.3rem;
+  }
+  .items li .label {
+    font-weight: 500;
+    flex: 1;
+  }
+  .items li .check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+    position: relative;
+  }
+  .items li.done .check {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .items li.done .check::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 4px;
+    height: 9px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .items li.done .label {
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  footer {
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <h1>Vishal Rastogi</h1>
+    <p class="tagline">Product Manager</p>
+
+    <h2>Currently working on</h2>
+    <ul class="items">
+      <li><span class="icon">🎨</span><span class="label">Portfolio</span><span class="check"></span></li>
+      <li><span class="icon">📚</span><span class="label">Reading list</span><span class="check"></span></li>
+      <li><span class="icon">🏃</span><span class="label">5 km run</span><span class="check"></span></li>
+    </ul>
+
+    <footer>Click an item to mark it done.</footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.items li').forEach(item => {
+      item.addEventListener('click', () => item.classList.toggle('done'));
+    });
+  </script>
+</body>
+</html>
